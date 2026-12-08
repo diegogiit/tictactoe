@@ -1,6 +1,6 @@
 import './App.css';
 import { use, useState } from 'react';
-
+import Header from './Header';
 
 const PLAYERX = "Player 1 - Xs"
 const PLAYER0 = "Player 2 - 0s"
@@ -18,7 +18,8 @@ function App() {
   return (
     <div className="App">
       <h2>TicTacToe</h2>
-      <header className="myheader">Turn of {turno}</header>
+      <Header turno={turno}/>
+     
       <div>
          {
             values.map((rowValues, index)=>{
