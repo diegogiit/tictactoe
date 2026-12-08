@@ -26,6 +26,7 @@ function App() {
   setMoves(moves=>moves+1);
 }
 
+
 function resetClick(){
   setTurno(turno===PLAYERX ? PLAYER0 : PLAYERX);
   setValues([ 
