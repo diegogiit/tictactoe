@@ -11,6 +11,6 @@ export default function Casilla(props){
     }
 
     return(
-        <button style={casillaEstilo}> onClick={squareClick} className={props.value==="-" ? "clickable" : "no_clickable"}{props.value}</button>
+        <button style={casillaEstilo} onClick={squareClick} className={props.value==="-" ? "clickable" : "no_clickable"}> {props.value}</button>
     )
 }

@@ -2,6 +2,7 @@ import './App.css';
 import { use, useState } from 'react';
 import Header from './Header';
 import Board from './Board';
+import Reset from './Reset';
 
 const PLAYERX = "Player 1 - Xs"
 const PLAYER0 = "Player 2 - 0s"
@@ -14,6 +15,7 @@ function App() {
       ["-","-","-"], 
       ["-","-","-"] 
     ]);
+  const [moves, setMoves]= useState(0);
   
  function appClick(rowNumber, columnNumber){
   let valuesCopy = JSON.parse(JSON.stringify(values));
@@ -21,6 +23,17 @@ function App() {
   valuesCopy[rowNumber][columnNumber] = newMovement;
   setTurno(turno===PLAYERX ? PLAYER0 : PLAYERX);
   setValues(valuesCopy);
+  setMoves(moves=>moves+1);
+}
+
+function resetClick(){
+  setTurno(turno===PLAYERX ? PLAYER0 : PLAYERX);
+  setValues([ 
+      ["-","-","-"],
+      ["-","-","-"], 
+      ["-","-","-"] 
+    ]);
+  setMoves(0);
 }
   
   return (
@@ -28,6 +41,8 @@ function App() {
       <h2>TicTacToe</h2>
       <Header turno={turno}/>
       <Board values={values} appClick={appClick}/>
+      <h3>Número de movimientos: {moves}</h3>
+      <Reset resetClick={resetClick}/>
     </div>
   );
 }
