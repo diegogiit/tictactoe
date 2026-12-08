@@ -1,6 +1,7 @@
 import './App.css';
 import { use, useState } from 'react';
 import Header from './Header';
+import Tablero from './Tablero';
 
 const PLAYERX = "Player 1 - Xs"
 const PLAYER0 = "Player 2 - 0s"
@@ -19,20 +20,7 @@ function App() {
     <div className="App">
       <h2>TicTacToe</h2>
       <Header turno={turno}/>
-     
-      <div>
-         {
-            values.map((rowValues, index)=>{
-              let row = rowValues.map((value, columnIndex)=>{
-               return <button>{value}</button>
-              })
-              return <div>{row}</div>
-
-            })
-
-         }
-
-      </div>
+      <Tablero values={values}/>
     </div>
   );
 }
