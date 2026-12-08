@@ -1,17 +1,15 @@
+import Square from './Square';
+
 export default function Tablero(props){
-    return(
+    return
         <div>
             {
                 props.values.map((rowValues, index) => {
                     let row = rowValues.map((value, columnIndex) => {
-                        return <button>{value}</button>
-                    })
-                    return <div>{row}</div>
-
+                        return <Square key={index + "-" + columnIndex} value={value}/>
+                    });
+                    return <div key={"row"+ index}>{row}</div>
                 })
-
             }
-
         </div>
-    )
 }

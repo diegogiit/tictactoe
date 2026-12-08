@@ -1,7 +1,7 @@
 import './App.css';
 import { use, useState } from 'react';
 import Header from './Header';
-import Tablero from './Tablero';
+import Board from './Board';
 
 const PLAYERX = "Player 1 - Xs"
 const PLAYER0 = "Player 2 - 0s"
@@ -20,7 +20,7 @@ function App() {
     <div className="App">
       <h2>TicTacToe</h2>
       <Header turno={turno}/>
-      <Tablero values={values}/>
+      <Board values={values}/>
     </div>
   );
 }
