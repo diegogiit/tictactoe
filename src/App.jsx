@@ -1,5 +1,5 @@
 import './App.css';
-import { use, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Header from './Header';
 import Board from './Board';
 import Reset from './Reset';
@@ -16,6 +16,17 @@ function App() {
       ["-","-","-"] 
     ]);
   const [moves, setMoves]= useState(0);
+
+  useEffect(()=>{
+    async function fetchData() {
+      const res = await fetch("https://api.npoint.io/c734e05e43c5b87dd971");
+      const json = await res.json();
+      setTurno(json.turno);
+      setValues(json.values);
+      setMoves(json.moves);
+    }
+    fetchData();
+  },[])
   
  function appClick(rowNumber, columnNumber){
   let valuesCopy = JSON.parse(JSON.stringify(values));
