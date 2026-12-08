@@ -15,12 +15,19 @@ function App() {
       ["-","-","-"] 
     ]);
   
+ function appClick(rowNumber, columnNumber){
+  let valuesCopy = JSON.parse(JSON.stringify(values));
+  let newMovement = turno===PLAYERX ? "X" : "0";
+  valuesCopy[rowNumber][columnNumber] = newMovement;
+  setTurno(turno===PLAYERX ? PLAYER0 : PLAYERX);
+  setValues(valuesCopy);
+}
   
   return (
     <div className="App">
       <h2>TicTacToe</h2>
       <Header turno={turno}/>
-      <Board values={values}/>
+      <Board values={values} appClick={appClick}/>
     </div>
   );
 }
